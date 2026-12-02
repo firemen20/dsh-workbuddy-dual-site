@@ -13,24 +13,26 @@
 
 ## 架构
 
-| 站点 | 桥端口 | 提供方 | DSH provider |
+| 站点 | 桥端口（示例默认） | 提供方 | DSH provider |
 |---|---|---|---|
-| 国际站 | 8790 | 官方 `workbuddy-to-dsh` 插件 | `workbuddy`（原生 adapter） |
-| 国内站 | 8791 | 独立桥实例（本项目的 `.env.example`） | `workbuddy-cn`（OpenAI 兼容） |
+| 国际站 | `<INTL_PORT>`（官方默认 8790） | 官方 `workbuddy-to-dsh` 插件 | `workbuddy`（原生 adapter） |
+| 国内站 | `<CN_PORT>`（示例 8791） | 独立桥实例（本项目的 `.env.example`） | `workbuddy-cn`（OpenAI 兼容） |
+
+> 端口均为**示例默认值**：国际站端口由官方插件决定，国内站端口由你在 `.env` 里自定。下文命令里的端口号请替换成你自己桥实际监听的端口。
 
 两站桥使用**不同的数据目录 / token / login region**，凭据按 uid 存储且目录隔离，互不覆盖。
 
 ## 快速开始
 
 ### 1. 搭国内站独立桥
-把 `workbuddy-to-dsh` 的 `bridge/` 复制到独立目录，按 `.env.example` 写 `.env`（端口 8791、独立凭据目录、`WORKBUDDY_LOGIN_REGION=cn`、`WORKBUDDY_CREDENTIAL_SOURCE=plugin`、独立 token）。
+把 `workbuddy-to-dsh` 的 `bridge/` 复制到独立目录，按 `.env.example` 写 `.env`（自定端口如 `<CN_PORT>`、独立凭据目录、`WORKBUDDY_LOGIN_REGION=cn`、`WORKBUDDY_CREDENTIAL_SOURCE=plugin`、独立 token）。
 注意：复制过来的 `workbuddy-bridge.mjs` 里 `import '../lib/tps.mjs'` 要改成 `./lib/tps.mjs`，并把 `tps.mjs` 放到新目录的 `lib/` 下。
 
 启动桥：`node start.mjs`（`start.mjs` 先读 `.env` 再 `import('./workbuddy-bridge.mjs')`）。
 
 ### 2. 设备码登录国内站账号
 ```bash
-curl -X POST http://127.0.0.1:8791/v1/auth/device \
+curl -X POST http://127.0.0.1:<CN_PORT>/v1/auth/device \
   -H "Authorization: Bearer <你的本地token>" \
   -H "Content-Type: application/json" \
   -d '{"region":"cn","open":false}'
@@ -42,7 +44,7 @@ curl -X POST http://127.0.0.1:8791/v1/auth/device \
 npx dsh-workbuddy-dual-site generate \
   --patch  C:/Users/<你>/.dsh/profiles/desktop/cordis.patch.yml \
   --credentials C:/Users/<你>/.dsh/.credentials.yaml \
-  --port 8791 --token-env WBCN_LOCAL_TOKEN
+  --port <CN_PORT> --token-env WBCN_LOCAL_TOKEN
 ```
 - 自动先备份 `.bak-<时间戳>`；
 - 幂等：已存在 `workbuddy-cn` 会跳过（加 `--force` 强制重写）；
@@ -52,20 +54,20 @@ npx dsh-workbuddy-dual-site generate \
 
 ### 4. 验证
 ```bash
-npx dsh-workbuddy-dual-site verify-cn --url http://127.0.0.1:8791
+npx dsh-workbuddy-dual-site verify-cn --url http://127.0.0.1:<CN_PORT>
 ```
 
 ## 多账号切换（手动）
 
 ```bash
 # 列出账号
-curl http://127.0.0.1:8790/v1/auth/credentials -H "Authorization: Bearer <国际站token>"
+curl http://127.0.0.1:<INTL_PORT>/v1/auth/credentials -H "Authorization: Bearer <国际站token>"
 # 切换
-curl -X POST http://127.0.0.1:8790/v1/auth/active \
+curl -X POST http://127.0.0.1:<INTL_PORT>/v1/auth/active \
   -H "Authorization: Bearer <国际站token>" -H "Content-Type: application/json" \
   -d '{"uid":"<目标uid>"}'
 ```
-国际站另有控制台 GUI：`http://127.0.0.1:8792/`（由 `workbuddy-to-dsh` 提供）。
+国际站另有控制台 GUI（端口由 `workbuddy-to-dsh` 配置，官方默认 8792）。
 
 ### ⚠️ 关键坑：反复登录仍是同一个账号
 WorkBuddy 的账号身份 = **邮箱**。用不同的 GitHub/Google 账号但绑定**同一个邮箱**，WorkBuddy 服务端仍识别为同一 uid，凭据会互相覆盖。判断方法：看 `/v1/auth/credentials` 的 uid 是否变化；不变就是同一邮箱身份，清 cookie / 换浏览器 profile 都没用，必须换**绑定不同邮箱**的账号。

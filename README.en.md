@@ -13,19 +13,21 @@ Loading a new adapter bundle requires restarting DSH, which interrupts the runni
 
 ## Layout
 
-| Site | Bridge port | Provider |
+| Site | Bridge port (example default) | Provider |
 |---|---|---|
-| International | 8790 | `workbuddy` (official plugin) |
-| CN | 8791 | `workbuddy-cn` (OpenAI-compatible, isolated bridge) |
+| International | `<INTL_PORT>` (official default 8790) | `workbuddy` (official plugin) |
+| CN | `<CN_PORT>` (example 8791) | `workbuddy-cn` (OpenAI-compatible, isolated bridge) |
+
+> Ports above are **example defaults**. Replace them with the ports your own bridges actually listen on.
 
 ## Quick start
-1. Copy `workbuddy-to-dsh/bridge/` to an isolated dir; use `.env.example` (port 8791, separate credential dir, `WORKBUDDY_LOGIN_REGION=cn`, `WORKBUDDY_CREDENTIAL_SOURCE=plugin`, own token). Fix the `../lib/tps.mjs` import to `./lib/tps.mjs`.
+1. Copy `workbuddy-to-dsh/bridge/` to an isolated dir; use `.env.example` (pick your own `<CN_PORT>`, separate credential dir, `WORKBUDDY_LOGIN_REGION=cn`, `WORKBUDDY_CREDENTIAL_SOURCE=plugin`, own token). Fix the `../lib/tps.mjs` import to `./lib/tps.mjs`.
 2. Device login: `POST /v1/auth/device {"region":"cn"}`; open the URL; confirm with `GET /v1/auth/device?state=...` → `ready`.
-3. `npx dsh-workbuddy-dual-site generate --patch <cordis.patch.yml> --credentials <.credentials.yaml> --port 8791` (auto backup, idempotent).
-4. Fill `WBCN_LOCAL_TOKEN` in your `.credentials.yaml`. Refresh the DSH model picker (HMR, no restart).
+3. `npx dsh-workbuddy-dual-site generate --patch <cordis.patch.yml> --credentials <.credentials.yaml> --port <CN_PORT>` (auto backup, idempotent).
+4. Fill your token env name in `.credentials.yaml`. Refresh the DSH model picker (HMR, no restart).
 
 ## Multi-account switching
-`GET /v1/auth/credentials` lists accounts; `POST /v1/auth/active {"uid":"..."}` switches. International GUI console: `http://127.0.0.1:8792/`.
+`GET /v1/auth/credentials` lists accounts; `POST /v1/auth/active {"uid":"..."}` switches. The international GUI console port is configured by `workbuddy-to-dsh` (official default 8792).
 
 **Important:** WorkBuddy identity = email. Different GitHub/Google accounts bound to the *same email* map to the same uid and overwrite each other. Use an account with a genuinely different email.
 

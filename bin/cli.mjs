@@ -11,11 +11,12 @@ function usage() {
 
 用法:
   dsh-workbuddy-dual-site generate --patch <cordis.patch.yml> [--credentials <.credentials.yaml>] \\
-      [--port 8791] [--token-env WBCN_LOCAL_TOKEN] [--models id:name,...] [--force]
+      [--port <国内站桥端口>] [--token-env <ENV_NAME>] [--models id:name,...] [--force]
 
-  dsh-workbuddy-dual-site verify-cn --url http://127.0.0.1:8791
+  dsh-workbuddy-dual-site verify-cn --url <国内站桥地址>
 
 说明:
+  --port / --url 默认 8791 仅为示例，请改成你自己独立桥实际监听的端口。
   generate 只做文本级插入，绝不 yaml.safe_dump；写入前自动备份。
   token 值不会写进任何本项目文件，只会向 .credentials.yaml 的 refs: 补一个空 key。`);
 }
@@ -48,6 +49,7 @@ async function main() {
         return i < 0 ? [pair.trim(), pair.trim()] : [pair.slice(0, i).trim(), pair.slice(i + 1).trim()];
       }).filter(([id]) => id);
     }
+    // 8791 仅是示例默认端口；使用者应按自己独立桥的实际监听端口传入 --port。
     const port = args.port || '8791';
     const tokenEnv = args['token-env'] || 'WBCN_LOCAL_TOKEN';
     const r = addProviderToPatch(args.patch, {
@@ -68,6 +70,7 @@ async function main() {
   }
 
   if (cmd === 'verify-cn') {
+    // 同上，8791 仅为示例默认，务必按实际桥地址传 --url。
     const url = args.url || 'http://127.0.0.1:8791';
     try {
       const res = await fetch(`${url.replace(/\/$/, '')}/v1/models`, { signal: AbortSignal.timeout(8000) });
