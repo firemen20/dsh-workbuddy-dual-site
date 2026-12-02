@@ -1,0 +1,11 @@
+node_modules/
+*.log
+*.log.[0-9]*
+.env
+.state.json
+*.tgz
+*.bak-*
+.credentials.yaml
+*.cred
+store.key
+.DS_Store

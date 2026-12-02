@@ -1,0 +1,11 @@
+name: 功能建议
+description: 提议新功能
+title: "[Feature] "
+body:
+  - type: textarea
+    id: why
+    attributes: { label: 动机, description: 想解决什么问题 }
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes: { label: 方案, description: 期望的行为 }

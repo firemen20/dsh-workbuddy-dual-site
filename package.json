@@ -1,0 +1,62 @@
+{
+  "name": "dsh-workbuddy-dual-site",
+  "version": "1.0.0",
+  "private": false,
+  "description": "把 WorkBuddy 国内站(copilot.tencent.com)与国际站(www.workbuddy.ai)同时接入 DeepSeek Harness，支持每站多账号切换。提供安全的 patch 生成器（文本级 splice，不重写 YAML）与独立桥配置模板。",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./lib/index.js",
+  "bin": {
+    "dsh-workbuddy-dual-site": "./bin/cli.mjs"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./generate": "./lib/generate.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "templates/",
+    "docs/",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "NOTICE.md",
+    ".env.example"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "generate": "node bin/cli.mjs generate",
+    "check:patch": "node tests/check-patch.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "lint": "node --check bin/cli.mjs && node --check lib/generate.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-bundle",
+    "workbuddy",
+    "codebuddy",
+    "llm-provider",
+    "openai-compatible",
+    "local-bridge",
+    "dual-site"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/firemen20/dsh-workbuddy-dual-site.git"
+  },
+  "homepage": "https://github.com/firemen20/dsh-workbuddy-dual-site#readme",
+  "bugs": {
+    "url": "https://github.com/firemen20/dsh-workbuddy-dual-site/issues"
+  }
+}

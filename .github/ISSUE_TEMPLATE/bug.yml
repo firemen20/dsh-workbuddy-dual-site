@@ -1,0 +1,15 @@
+name: Bug 报告
+description: 报告使用问题
+title: "[Bug] "
+body:
+  - type: textarea
+    id: what
+    attributes: { label: 现象, description: 发生了什么 }
+    validations: { required: true }
+  - type: textarea
+    id: env
+    attributes: { label: 环境, description: OS / Node 版本 / DSH 版本 / 桥端口 }
+    validations: { required: true }
+  - type: input
+    id: patch
+    attributes: { label: patch 片段, description: 相关的 cordis.patch.yml 片段（请删除 token） }
