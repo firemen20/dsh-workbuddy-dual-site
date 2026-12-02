@@ -23,7 +23,6 @@
   "files": [
     "bin/",
     "lib/",
-    "docs/",
     "locale/*.json",
     "icon.svg",
     "cordis.patch.yml",

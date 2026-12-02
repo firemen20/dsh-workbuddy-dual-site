@@ -1,7 +1,6 @@
 {
   "meta": {
     "title": "WorkBuddy 双站桥接",
-    "description": "在 DSH 中把 WorkBuddy 国内站与国际站并存接入，凭据隔离、支持多账号切换；附带安全的 patch 生成器，无需重启 DSH 即可生效。",
-    "detail": "docs/DETAIL.md"
+    "description": "在 DSH 中把 WorkBuddy 国内站与国际站并存接入，凭据隔离、支持多账号切换；附带安全的 patch 生成器，无需重启 DSH 即可生效。运行 CLI generate 把 workbuddy-cn provider 写入你自己的 cordis.patch.yml；完整用法、适用范围与限制见 README。"
   }
 }

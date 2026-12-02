@@ -88,7 +88,7 @@ In DSH plugin manager, add:
 github:firemen20/dsh-workbuddy-dual-site
 ```
 
-> This bundle follows the DSH plugin installation spec: `package.json.dsh.bundle.patch` points to `cordis.patch.yml`, whose `insert` row uses the package name and `config: {}`; it ships `locale/en.json`, `locale/zh.json`, an `icon.svg`, and a `docs/DETAIL.md` detail page.
+> This bundle follows the DSH plugin installation spec: `package.json.dsh.bundle.patch` points to `cordis.patch.yml`, whose `insert` row uses the package name and `config: {}`; it ships `locale/en.json`, `locale/zh.json`, and an `icon.svg`. Per spec it omits `meta.detail`, so the detail page falls back to this README.
 >
 > It is a "config generator + docs" plugin: loading it only logs one line — no adapter, no change to official entries, no restart. The actual provider is written to your patch by the `generate` command below.
 
@@ -229,7 +229,7 @@ dsh-workbuddy-dual-site/
 ├── lib/index.js             # DSH bundle entry (Host apply)
 ├── locale/en.json, zh.json  # Localized plugin title/description
 ├── icon.svg                 # Plugin icon (original)
-├── docs/DETAIL.md           # Plugin detail page
+├── docs/                    # Deep docs (architecture decision / patch discipline)
 ├── tests/check-patch.mjs    # Generator structure & idempotency tests
 ├── cordis.patch.yml         # DSH bundle patch
 ├── .env.example             # CN isolated bridge config template

@@ -88,7 +88,7 @@ WorkBuddy 国际站 ──官方插件──> 官方桥(:<INTL_PORT>) ──原�
 github:firemen20/dsh-workbuddy-dual-site
 ```
 
-> 本 bundle 完全符合 DSH 插件安装规范：`package.json.dsh.bundle.patch` 指向 `cordis.patch.yml`，patch 内以 `insert` 插入本包条目（`name` 与包名一致、`config: {}`），并提供 `locale/en.json`、`locale/zh.json` 元数据、`icon.svg` 图标与 `docs/DETAIL.md` 详情页。
+> 本 bundle 完全符合 DSH 插件安装规范：`package.json.dsh.bundle.patch` 指向 `cordis.patch.yml`，patch 内以 `insert` 插入本包条目（`name` 与包名一致、`config: {}`），并提供 `locale/en.json`、`locale/zh.json` 元数据与 `icon.svg` 图标。详情页按规范省略 `meta.detail`，回退到本 README。
 >
 > 它是"配置生成器 + 文档型"插件：加载后只写一条日志，不注册模型 adapter、不改官方条目、不重启 DSH。真正的 provider 由下面的 `generate` 命令写入你的 patch。
 
@@ -229,7 +229,7 @@ dsh-workbuddy-dual-site/
 ├── lib/index.js             # DSH bundle 入口（Host apply）
 ├── locale/en.json, zh.json  # 插件名称/描述的本地化元数据
 ├── icon.svg                 # 插件图标（原创）
-├── docs/DETAIL.md           # 插件详情页文档
+├── docs/                    # 深度文档（架构决策 / patch 编辑纪律）
 ├── tests/check-patch.mjs    # 生成器结构与幂等性测试
 ├── cordis.patch.yml         # DSH bundle patch
 ├── .env.example             # 国内站独立桥配置模板
