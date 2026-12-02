@@ -92,7 +92,20 @@ github:firemen20/dsh-workbuddy-dual-site
 >
 > It is a "config generator + docs" plugin: loading it only logs one line — no adapter, no change to official entries, no restart. The actual provider is written to your patch by the `generate` command below.
 
-### Option 2: Use as a CLI (no dependencies)
+### Option 2: Install through the DSH plugin market (Discover)
+
+This repo ships a format-1 plugin market index, `plugin-market.json`. If you have enabled the official experimental plugin market bundle (`@deepseek-ai/dsh-experimental-plugin-market-bundle`):
+
+1. In DSH **Settings → Plugin Market → Indexes**, add this index URL:
+   ```
+   https://raw.githubusercontent.com/firemen20/dsh-workbuddy-dual-site/main/plugin-market.json
+   ```
+2. Open the **Discover** tab and search `WorkBuddy dual-site`; the title, description, and icon will appear.
+3. Install it — DSH installs the commit pinned in the index (`git+https://…#<commit>`).
+
+> Index content is a third-party claim; installation still goes through `plugin_manager` and keeps its approval. An agent can also browse this index read-only with the `plugin_market` tool.
+
+### Option 3: Use as a CLI (no dependencies)
 
 ```bash
 npx dsh-workbuddy-dual-site --help

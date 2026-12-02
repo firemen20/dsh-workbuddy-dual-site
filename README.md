@@ -92,7 +92,20 @@ github:firemen20/dsh-workbuddy-dual-site
 >
 > 它是"配置生成器 + 文档型"插件：加载后只写一条日志，不注册模型 adapter、不改官方条目、不重启 DSH。真正的 provider 由下面的 `generate` 命令写入你的 patch。
 
-### 方式二：作为 CLI 使用（无需安装依赖）
+### 方式二：通过 DSH 插件市场（Discover）安装
+
+本仓库自带一个符合 format 1 的插件市场索引 `plugin-market.json`。若你已启用官方实验性插件市场 bundle（`@deepseek-ai/dsh-experimental-plugin-market-bundle`）：
+
+1. 在 DSH **Settings → Plugin Market → Indexes** 添加索引 URL：
+   ```
+   https://raw.githubusercontent.com/firemen20/dsh-workbuddy-dual-site/main/plugin-market.json
+   ```
+2. 打开 **Discover** 标签，搜索 `WorkBuddy dual-site`（中文界面搜 `WorkBuddy 双站`），即可看到本插件的标题、描述与图标；
+3. 点击安装，DSH 会按索引里固定的 commit 安装 (`git+https://…#<commit>`)。
+
+> 索引内容是第三方声明；安装仍由 `plugin_manager` 执行并保留其审批。你也可以让 agent 用 `plugin_market` 工具只读浏览该索引。
+
+### 方式三：作为 CLI 使用（无需安装依赖）
 
 ```bash
 npx dsh-workbuddy-dual-site --help

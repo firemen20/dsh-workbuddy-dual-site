@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "title": { "en": "firemen20 community plugins", "zh": "firemen20 社区插件" },
+  "description": {
+    "en": "Community DSH bundles by firemen20, including the WorkBuddy dual-site bridge.",
+    "zh": "firemen20 的 DSH 社区插件，包含 WorkBuddy 双站桥接插件。"
+  },
+  "metadata": {
+    "categories": {},
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-workbuddy-dual-site",
+      "title": { "en": "WorkBuddy dual-site bridge", "zh": "WorkBuddy 双站桥接" },
+      "description": {
+        "en": "Connect WorkBuddy CN and International to DSH side by side, with isolated credentials and multi-account switching. A text-splice patch generator makes changes take effect via HMR without restarting DSH.",
+        "zh": "把 WorkBuddy 国内站与国际站并存接入 DSH，凭据隔离、支持多账号切换；文本级 patch 生成器通过 HMR 生效，无需重启 DSH。"
+      },
+      "icon": "https://raw.githubusercontent.com/firemen20/dsh-workbuddy-dual-site/2f7c5add94219e0249d6c51b2a77d9bc506cb57c/icon.svg",
+      "author": "firemen20",
+      "homepage": "https://github.com/firemen20/dsh-workbuddy-dual-site",
+      "repository": {
+        "url": "https://github.com/firemen20/dsh-workbuddy-dual-site"
+      },
+      "metadata": {
+        "keywords": ["workbuddy", "codebuddy", "dual-site", "llm-provider", "openai-compatible", "local-bridge", "dsh-bundle", "patch-generator"],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1796217701,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/firemen20/dsh-workbuddy-dual-site",
+            "commit": "2f7c5add94219e0249d6c51b2a77d9bc506cb57c"
+          },
+          "engines": {}
+        }
+      ]
+    }
+  ]
+}
