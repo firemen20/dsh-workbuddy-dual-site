@@ -88,7 +88,9 @@ In DSH plugin manager, add:
 github:firemen20/dsh-workbuddy-dual-site
 ```
 
-> This bundle is a "config generator + docs" plugin: installing it only provides diagnostic commands. The actual provider is written to your patch by the `generate` command below.
+> This bundle follows the DSH plugin installation spec: `package.json.dsh.bundle.patch` points to `cordis.patch.yml`, whose `insert` row uses the package name and `config: {}`; it ships `locale/en.json`, `locale/zh.json`, an `icon.svg`, and a `docs/DETAIL.md` detail page.
+>
+> It is a "config generator + docs" plugin: loading it only logs one line — no adapter, no change to official entries, no restart. The actual provider is written to your patch by the `generate` command below.
 
 ### Option 2: Use as a CLI (no dependencies)
 
@@ -224,8 +226,10 @@ DSH's `/workbuddy/status` has two fields: `bridgeAccount` (the current plugin ac
 dsh-workbuddy-dual-site/
 ├── bin/cli.mjs              # CLI entry (generate / verify-cn)
 ├── lib/generate.mjs         # Safe text-level patch generator (core)
-├── lib/index.js             # DSH bundle entry (diagnostic command)
-├── templates/               # Reserved templates directory
+├── lib/index.js             # DSH bundle entry (Host apply)
+├── locale/en.json, zh.json  # Localized plugin title/description
+├── icon.svg                 # Plugin icon (original)
+├── docs/DETAIL.md           # Plugin detail page
 ├── tests/check-patch.mjs    # Generator structure & idempotency tests
 ├── cordis.patch.yml         # DSH bundle patch
 ├── .env.example             # CN isolated bridge config template

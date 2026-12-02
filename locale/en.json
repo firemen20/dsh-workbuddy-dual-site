@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "WorkBuddy dual-site bridge",
+    "description": "Adds the WorkBuddy CN site alongside the international site in DSH, with isolated credentials and multi-account switching. Includes a safe patch generator that takes effect without restarting DSH.",
+    "detail": "docs/DETAIL.md"
+  }
+}

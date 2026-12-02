@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="wbdLink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f9d68"/>
+      <stop offset="1" stop-color="#2f80c4"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#wbdLink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 26 V13 M25 26 V13"/>
+    <path d="M6 26 H30"/>
+    <path d="M11 16 Q18 8 25 16"/>
+    <path d="M11 21 Q18 13 25 21"/>
+  </g>
+  <g fill="url(#wbdLink)">
+    <circle cx="11" cy="12" r="2.6"/>
+    <circle cx="25" cy="12" r="2.6"/>
+  </g>
+</svg>
